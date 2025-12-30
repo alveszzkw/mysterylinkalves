@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Convite Misterioso!</title>
+
+  <!-- Fonte -->
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<main class="wrap">
+
+  <!-- Barra de progresso -->
+  <div class="progress" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Card 1 -->
+  <section class="card active" data-step="1">
+    <div class="hero">
+      <img src="img/foto-casal.jpg" alt="Foto do casal" class="hero-img">
+    </div>
+
+    <h1>Uma pergunta especial... 💍</h1>
+    <p>
+Daqui a um mês, completaremos quatro meses juntos.
+Até lá, peço que você se organize, entregue nossos caminhos a Deus e, sob a proteção de Nossa Senhora, aceite viver a vida comigo.
+
+Com a sua ajuda nos guie para transformar o melhor dia das nossas vidas na experiência mais abençoada de todas.
+      <br><br>
+      Você aceita ser oficialmente pedida em namoro?
+    </p>
+
+    <div class="btn-row">
+      <button class="btn" type="button" data-answer="Pedido: Sim 💖" data-next>
+        Sim 💖
+      </button>
+      <button class="btn btn-ghost" type="button" data-answer="Pedido: Com certeza ✨" data-next>
+        Com certeza ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- Card 2 -->
+  <section class="card" data-step="2">
+    <h2>Escolha seu buquê 💐</h2>
+
+    <div class="grid">
+      <button class="pick" data-pick="Buquê 1"><img src="img/buque1.jpg"></button>
+      <button class="pick" data-pick="Buquê 2"><img src="img/buque2.jpg"></button>
+      <button class="pick" data-pick="Buquê 3"><img src="img/buque3.jpg"></button>
+      <button class="pick" data-pick="Buquê 4"><img src="img/buque4.jpg"></button>
+    </div>
+
+    <label class="field">
+      <span>Sugestão (opcional)</span>
+      <input id="bouquetSuggestion" placeholder="Deixe uma sugestão" />
+    </label>
+
+    <button class="btn btn-next" data-next data-suggest="#bouquetSuggestion" data-prefix="Sugestão buquê: ">
+      Continuar ➜
+    </button>
+  </section>
+
+  <!-- Card 3 -->
+  <section class="card" data-step="3">
+    <h2>Escolha a trilha sonora 🎶</h2>
+
+    <div class="grid music-grid">
+      <button class="music" data-music-title="Música 1">
+        <img src="img/anavi.jpg">
+        <span class="music-overlay"><span class="icon">▶</span></span>
+        <audio src="music/anavi.mp3"></audio>
+      </button>
+
+      <button class="music" data-music-title="Música 2">
+        <img src="img/luan.jpg">
+        <span class="music-overlay"><span class="icon">▶</span></span>
+        <audio src="music/luan.mp3"></audio>
+      </button>
+
+      <button class="music" data-music-title="Música 3">
+        <img src="img/hungria.jpg">
+        <span class="music-overlay"><span class="icon">▶</span></span>
+        <audio src="music/hungria.mp3"></audio>
+      </button>
+
+      <button class="music" data-music-title="Música 4">
+        <img src="img/pink.jpg">
+        <span class="music-overlay"><span class="icon">▶</span></span>
+        <audio src="music/pink.mp3"></audio>
+      </button>
+    </div>
+
+    <label class="field">
+      <span>Sugestão (opcional)</span>
+      <input id="musicSuggestion" placeholder="Deixe uma sugestão" />
+    </label>
+
+    <button class="btn btn-next" data-next data-suggest="#musicSuggestion" data-prefix="Sugestão música: ">
+      Continuar ➜
+    </button>
+  </section>
+
+  <!-- Card 4 -->
+  <section class="card" data-step="4">
+    <h2>Escolha o local 📍</h2>
+
+    <div class="grid">
+      <button class="pick" data-pick="Local 1"><img src="img/local1.jpg"></button>
+      <button class="pick" data-pick="Local 2"><img src="img/local2.jpg"></button>
+      <button class="pick" data-pick="Local 3"><img src="img/local3.jpg"></button>
+      <button class="pick" data-pick="Local 4"><img src="img/local4.jpg"></button>
+    </div>
+
+    <label class="field">
+      <span>Sugestão (opcional)</span>
+      <input id="placeSuggestion" placeholder="Deixe uma sugestão" />
+    </label>
+
+    <button class="btn btn-next" data-next data-suggest="#placeSuggestion" data-prefix="Sugestão local: ">
+      Continuar ➜
+    </button>
+  </section>
+
+  <!-- Card 5 -->
+  <section class="card" data-step="5">
+    <h2>Escolha a aliança 💍</h2>
+
+    <div class="grid">
+      <button class="pick" data-pick="Aliança 1"><img src="img/alianca1.jpg"></button>
+      <button class="pick" data-pick="Aliança 2"><img src="img/alianca2.jpg"></button>
+      <button class="pick" data-pick="Aliança 3"><img src="img/alianca3.jpg"></button>
+      <button class="pick" data-pick="Aliança 4"><img src="img/alianca4.jpg"></button>
+    </div>
+
+    <label class="field">
+      <span>Sugestão (opcional)</span>
+      <input id="ringSuggestion" placeholder="Deixe uma sugestão" />
+    </label>
+
+    <button class="btn btn-next" id="finishBtn" data-finish>
+      Finalizar e enviar 💖
+    </button>
+  </section>
+
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <div class="toast-box">
+    💌 Encaminhando as informações para o dono do convite...
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

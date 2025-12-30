@@ -1,0 +1,295 @@
+:root {
+  --pink-1: #ffe7f0;
+  --pink-2: #ffd3e2;
+  --pink-3: #ff4d6d;
+  --text: #1f1f1f;
+  --muted: #5b5b5b;
+  --shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+  --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.10);
+  --radius: 26px;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "League Gothic", sans-serif;
+  background: #fff;
+  color: var(--text);
+}
+
+/* Layout */
+.wrap {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+/* Progress bar */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--pink-3);
+  transition: width 0.35s ease;
+}
+
+/* Cards */
+.card {
+  width: min(520px, 100%);
+  display: none;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 77, 109, 0.1);
+}
+
+.card.active {
+  display: block;
+}
+
+.card.fade-in {
+  animation: fadeIn 0.35s ease forwards;
+}
+
+.card.fade-out {
+  animation: fadeOut 0.25s ease forwards;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.99);
+  }
+}
+
+/* Hero */
+.hero {
+  margin-bottom: 12px;
+}
+
+.hero-img {
+  width: 100%;
+  display: block;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Text */
+h1,
+h2 {
+  margin: 10px 6px 6px;
+  text-align: center;
+  font-family: "League Gothic", sans-serif;
+  color: var(--pink-3);
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 10px 10px 0;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 1.3rem;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn {
+  flex: 1;
+  border: 0;
+  cursor: pointer;
+  padding: 13px 14px;
+  border-radius: 999px;
+  background: var(--pink-3);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.3rem;
+  font-family: "League Gothic", sans-serif;
+  box-shadow: 0 10px 22px rgba(255, 77, 109, 0.25);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.btn:hover {
+  filter: brightness(0.98);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--pink-3);
+  border: 1px solid rgba(255, 77, 109, 0.25);
+  box-shadow: none;
+}
+
+.btn-next {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* Grid */
+.grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Picks & Music */
+.pick,
+.music {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 18px;
+  position: relative;
+}
+
+.pick img,
+.music img {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.pick.selected img {
+  box-shadow: 0 0 0 3px var(--pink-3), var(--shadow-soft);
+  transform: scale(1.01);
+}
+
+/* Inputs */
+.field {
+  display: block;
+  margin-top: 12px;
+}
+
+.field span {
+  display: block;
+  font-size: 0.9rem;
+  color: rgba(31, 31, 31, 0.75);
+  margin: 0 2px 6px;
+}
+
+.field input {
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  outline: none;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+}
+
+/* Music overlay */
+.music-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(1px);
+  transition: background 0.15s ease;
+}
+
+.music .icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 28px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.music.playing .music-overlay {
+  background: rgba(255, 77, 109, 0.35);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+}
+
+.toast-box {
+  background: #fff;
+  color: #111;
+  padding: 14px 18px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 380px) {
+  .btn-row {
+    flex-direction: column;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .grid {
+    gap: 10px;
+  }
+}
